@@ -1,0 +1,213 @@
+{
+  "name": "Alex Morgan",
+  "visaStatus": "Austin, TX (Remote / Global) | Authorized to work | Available Immediately",
+  "phone": "+1 555 010 0199",
+  "email": "alex.morgan@example.com",
+  "linkedinUrl": "https://www.linkedin.com/in/alex-morgan-example/",
+  "githubUrl": "https://github.com/alex-morgan-example/",
+  "portfolioUrl": "https://alex-morgan-example.dev/",
+  "defaultHeadline": "Software Engineer | Full-Stack, Backend & Cloud Infrastructure",
+  "defaultSummary": "Results-driven Software Engineer specializing in modern JavaScript/TypeScript frameworks (Next.js, React), backend and database architecture (Node.js, PostgreSQL, Supabase, Redis), and cloud infrastructure. Proven track record of building production web applications, optimizing performance, and delivering measurable business results.",
+  "skills": {
+    "languages": [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Python",
+      "SQL",
+      "HTML5",
+      "CSS3"
+    ],
+    "frontend": [
+      "React.js",
+      "Next.js (App Router)",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Responsive Design",
+      "State Management"
+    ],
+    "backend": [
+      "Node.js",
+      "REST APIs",
+      "Express.js",
+      "FastAPI",
+      "Next.js API Routes",
+      "Microservices"
+    ],
+    "cloudDevops": [
+      "Docker",
+      "Linux Administration",
+      "CI/CD Workflows",
+      "Nginx Reverse Proxy",
+      "AWS",
+      "Uptime Monitoring"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Supabase",
+      "MySQL",
+      "Redis Caching",
+      "Database Modeling & Indexing"
+    ],
+    "tools": [
+      "Git / GitHub",
+      "Cron Automation",
+      "Postman / API Testing",
+      "Playwright",
+      "BullMQ Queue Processing"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Northstar Systems - Austin, TX (Remote)",
+      "role": "Software Engineer | Jan 2025 - Present",
+      "period": "Jan 2025 - Present",
+      "domainTags": [
+        "fullstack",
+        "typescript",
+        "nextjs",
+        "react",
+        "postgresql",
+        "api",
+        "backend",
+        "cloud"
+      ],
+      "bullets": [
+        "Architected and deployed modular Next.js App Router and TypeScript web applications backed by PostgreSQL, reducing page load latency by 40%.",
+        "Engineered high-throughput RESTful APIs and background job workers in Node.js with Redis caching, sustaining 99.95% uptime across production workloads.",
+        "Collaborated across distributed product and design teams to ship accessible, responsive UI components with automated end-to-end test coverage.",
+        "Optimized database indexing and query execution plans, cutting p95 endpoint response times from 420ms to under 95ms."
+      ]
+    },
+    {
+      "company": "Verve Cloud - Remote",
+      "role": "Junior Software Engineer | Jun 2023 - Dec 2024",
+      "period": "Jun 2023 - Dec 2024",
+      "domainTags": [
+        "backend",
+        "devops",
+        "docker",
+        "linux",
+        "python",
+        "fastapi",
+        "ci_cd"
+      ],
+      "bullets": [
+        "Built containerized microservices with Docker, Python, and FastAPI to automate internal telemetry ingestion and alerting pipelines.",
+        "Implemented automated CI/CD workflows and health-check monitors, reducing deployment rollback rates by 55%.",
+        "Developed React and Tailwind CSS internal dashboards for real-time queue inspection and operational diagnostics.",
+        "Documented API contracts and authored integration test suites, improving onboarding speed for new engineering hires."
+      ]
+    }
+  ],
+  "projects": {
+    "pulse_analytics": {
+      "id": "pulse_analytics",
+      "name": "Pulse Analytics B2B SaaS Dashboard",
+      "domainTags": [
+        "fullstack",
+        "saas",
+        "nextjs",
+        "react",
+        "typescript",
+        "supabase",
+        "postgresql",
+        "api",
+        "backend",
+        "auth",
+        "tailwind"
+      ],
+      "technologies": "Next.js App Router, TypeScript, Supabase, PostgreSQL, Tailwind CSS, REST APIs",
+      "period": "2025 - Present",
+      "bullets": [
+        "Architected a multi-tenant analytics SaaS platform using Next.js App Router, TypeScript, and Supabase with role-based access control.",
+        "Implemented PostgreSQL Row-Level Security (RLS) policies and JWT session verification to enforce strict tenant data isolation.",
+        "Designed rate-limited REST API endpoints and background aggregation workers, achieving sub-second query response times.",
+        "Built responsive interactive data visualizations and exportable reporting views with Tailwind CSS."
+      ],
+      "metrics": [
+        "Sub-second API response times",
+        "PostgreSQL RLS tenant isolation",
+        "99.9% uptime"
+      ]
+    },
+    "cloud_deploy_cli": {
+      "id": "cloud_deploy_cli",
+      "name": "CloudDeploy Container Orchestration CLI",
+      "domainTags": [
+        "devops",
+        "cloud",
+        "linux",
+        "docker",
+        "infrastructure",
+        "security",
+        "networking",
+        "backend",
+        "sre"
+      ],
+      "technologies": "TypeScript, Node.js, Docker, Nginx, Linux, GitHub Actions",
+      "period": "2024 - 2025",
+      "bullets": [
+        "Built a zero-downtime deployment CLI in TypeScript and Node.js automating Docker container builds and Nginx reverse proxy reloads.",
+        "Integrated automated health checks and instant rollback hooks, eliminating manual SSH deployment steps across staging and production.",
+        "Configured TLS termination, structured JSON logging, and resource limits for predictable multi-service hosting.",
+        "Published modular configuration templates enabling repeatable single-command environment bootstrapping."
+      ],
+      "metrics": [
+        "Zero-downtime blue/green reloads",
+        "60% faster release cycle",
+        "Automated health-check rollbacks"
+      ]
+    },
+    "commerce_storefront": {
+      "id": "commerce_storefront",
+      "name": "Modern Headless Commerce Storefront",
+      "domainTags": [
+        "frontend",
+        "ecommerce",
+        "react",
+        "typescript",
+        "vite",
+        "ui_ux",
+        "performance",
+        "redis"
+      ],
+      "technologies": "React, TypeScript, Vite, Tailwind CSS, Node.js, Redis",
+      "period": "2024",
+      "bullets": [
+        "Developed a responsive headless e-commerce storefront with React, TypeScript, and Vite featuring instant client-side filtering and cart state persistence.",
+        "Integrated a Node.js catalog API backed by Redis caching to serve product availability and pricing updates in under 50ms.",
+        "Optimized bundle splitting, image lazy loading, and critical rendering paths to achieve a 96+ Lighthouse performance score.",
+        "Executed cross-browser QA and accessibility audits to ensure WCAG-compliant keyboard navigation."
+      ],
+      "metrics": [
+        "96+ Lighthouse performance score",
+        "Sub-50ms cached catalog responses",
+        "100% mobile responsive"
+      ]
+    }
+  },
+  "education": [
+    {
+      "institution": "State University",
+      "location": "Austin, TX",
+      "degree": "B.S. in Computer Science",
+      "period": "2019 - 2023",
+      "grade": "3.7 / 4.0"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Cloud Practitioner Foundations",
+      "issuer": "Cloud Academy"
+    },
+    {
+      "name": "Full-Stack TypeScript Engineering",
+      "issuer": "OpenDev Institute"
+    },
+    {
+      "name": "SQL & Relational Database Design",
+      "issuer": "DataCamp"
+    }
+  ]
+}
