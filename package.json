@@ -13,7 +13,7 @@
   "scripts": {
     "profile:seed": "tsx src/profile/seed-profile.ts",
     "dashboard:local": "tsx src/dashboard/generate-worker.ts",
-    "build": "echo 'Build complete'",
+    "build": "tsc",
     "start": "node dist/index.js",
     "auth:storage": "tsx src/scripts/auth_helper.ts --mode=storage",
     "auth:outreach": "tsx src/scripts/auth_helper.ts --mode=outreach",

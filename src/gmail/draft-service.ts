@@ -68,12 +68,18 @@ export function buildMimeMessage(options: CreateDraftOptions): { rawMime: string
   }
 
   const env = getEnv();
-  const senderEmail = env.GMAIL_SENDER_EMAIL || profileEmail || 'careers@company.com';
+  const senderEmail = env.GMAIL_SENDER_EMAIL || profileEmail;
+  if (!senderEmail) {
+    throw new Error('Cannot build MIME message: GMAIL_SENDER_EMAIL or profile email is not configured.');
+  }
   const boundary = `__boundary_${Date.now()}_${Math.random().toString(36).slice(2, 8)}__`;
   const nl = '\r\n';
 
   const validRecipients = filterOutreachRecipients(options.toEmails);
-  const toHeader = validRecipients.length > 0 ? validRecipients.join(', ') : 'careers@company.com';
+  if (validRecipients.length === 0) {
+    throw new Error('Cannot build MIME message: 0 valid outreach recipients remain after filtering.');
+  }
+  const toHeader = validRecipients.join(', ');
 
   const resumeFileName = options.resumeFileName || generateDocumentFileName('CV', undefined, undefined, profileName);
   const coverLetterFileName = options.coverLetterFileName || generateDocumentFileName('CoverLetter', undefined, undefined, profileName);

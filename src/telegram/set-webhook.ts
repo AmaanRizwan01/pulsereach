@@ -38,9 +38,23 @@ async function main() {
   baseUrl = baseUrl.replace(/\/+$/, '');
 
   const webhookUrl = `${baseUrl}/api/telegram`;
+  const webhookSecret = env.TELEGRAM_WEBHOOK_SECRET || process.env.TELEGRAM_WEBHOOK_SECRET;
+  if (!webhookSecret) {
+    console.error('❌ Missing TELEGRAM_WEBHOOK_SECRET in environment. Set it before registering the webhook.');
+    process.exit(1);
+  }
+
   console.log(`🌐 Registering Telegram Webhook to: ${webhookUrl}`);
 
-  const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook?url=${encodeURIComponent(webhookUrl)}&allowed_updates=${encodeURIComponent(JSON.stringify(['message', 'callback_query']))}`);
+  const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      url: webhookUrl,
+      allowed_updates: ['message', 'callback_query'],
+      secret_token: webhookSecret,
+    }),
+  });
   const data = await res.json();
 
   if (data.ok) {

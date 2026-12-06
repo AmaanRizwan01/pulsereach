@@ -25,6 +25,8 @@
       --gold-primary: #c5a880;
       --gold-hover: #d4af37;
       --gold-dark: #2a2216;
+      --gold-glow: rgba(197, 168, 128, 0.14);
+      --gold-border: rgba(197, 168, 128, 0.35);
       --emerald-solid: #10b981;
       --emerald-bg: #0c281e;
       --amber-solid: #f59e0b;
@@ -975,7 +977,13 @@
         updateProgress('Finalizing application results...');
       }
 
-      const statusRes = await fetch(`${API_BASE}/api/dashboard/status?id=${jobId}`);
+      const statusHeaders = {};
+      if (currentUserSession && currentUserSession.access_token) {
+        statusHeaders['Authorization'] = `Bearer ${currentUserSession.access_token}`;
+      }
+      const statusRes = await fetch(`${API_BASE}/api/dashboard/status?id=${jobId}`, {
+        headers: statusHeaders,
+      });
       const data = await statusRes.json();
 
       if (data.status === 'COMPLETE') {

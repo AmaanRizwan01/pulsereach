@@ -140,14 +140,16 @@ async function uploadResultsJsonToDrive(
 
   const fileId = fileRes.data.id || '';
 
-  // Make publicly readable so the Vercel status endpoint can find it
-  try {
-    await drive.permissions.create({
-      fileId,
-      requestBody: { role: 'reader', type: 'anyone' },
-    });
-  } catch {
-    // Non-fatal
+  // Only make publicly readable when explicitly opted in via DRIVE_PUBLIC_LINKS=true
+  if (process.env.DRIVE_PUBLIC_LINKS === 'true') {
+    try {
+      await drive.permissions.create({
+        fileId,
+        requestBody: { role: 'reader', type: 'anyone' },
+      });
+    } catch {
+      // Non-fatal
+    }
   }
 
   console.log(`✅ [Dashboard Worker] Results JSON uploaded to Drive: ${fileName} (${fileId})`);

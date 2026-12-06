@@ -1,5 +1,5 @@
 import dns from 'dns';
-import dnsPromises from 'dns/promises';
+import { Resolver } from 'dns/promises';
 
 export type EmailVerificationFailureReason =
   | 'SYNTAX_ERROR'
@@ -80,9 +80,10 @@ const NOREPLY_LOCAL_PARTS = new Set([
   'notifications',
 ]);
 
-// Initialize reliable public DNS resolvers (Google + Cloudflare) for consistent cross-platform resolution
+// Scoped DNS resolver using reliable public DNS servers without mutating global process state
+const mxResolver = new Resolver();
 try {
-  dns.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
+  mxResolver.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
 } catch {
   // Use default system resolver if custom servers cannot be bound
 }
@@ -104,7 +105,7 @@ export async function checkDomainMxRecords(
 
   // 2. DNS MX lookup with timeout
   try {
-    const mxLookup = dnsPromises.resolveMx(normalizedDomain);
+    const mxLookup = mxResolver.resolveMx(normalizedDomain);
     const timeoutPromise = new Promise<dns.MxRecord[]>((_, reject) =>
       setTimeout(() => reject(new Error('DNS_TIMEOUT')), timeoutMs)
     );
@@ -124,7 +125,7 @@ export async function checkDomainMxRecords(
     if (err.message !== 'DNS_TIMEOUT') {
       // Fallback: Check for standard A record (RFC 5321 implicit MX fallback)
       try {
-        const aLookup = dnsPromises.resolve4(normalizedDomain);
+        const aLookup = mxResolver.resolve4(normalizedDomain);
         const aTimeout = new Promise<string[]>((_, reject) =>
           setTimeout(() => reject(new Error('DNS_TIMEOUT')), 1500)
         );

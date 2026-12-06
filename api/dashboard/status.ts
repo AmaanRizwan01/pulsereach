@@ -30,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS headers for dashboard frontend
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Webhook-Secret');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -38,6 +38,49 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed. Use GET.' });
+  }
+
+  const env = getEnv();
+  const authHeader = req.headers['authorization'] || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  const providedSecret = req.headers['x-webhook-secret'];
+
+  let isAuthorized = false;
+
+  if (providedSecret && providedSecret === env.WEBHOOK_SECRET) {
+    isAuthorized = true;
+  } else if (token) {
+    const supabaseUrl = env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '';
+    const supabaseAnonKey = env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      return res.status(500).json({
+        error: 'Server configuration error: Configure Supabase (SUPABASE_URL and SUPABASE_ANON_KEY).',
+      });
+    }
+
+    try {
+      const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+        headers: {
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (userRes.ok) {
+        const userData = await userRes.json();
+        if (userData?.id && userData?.email) {
+          isAuthorized = true;
+        }
+      }
+    } catch (authErr: any) {
+      console.warn('[Dashboard Status] Supabase JWT verification error:', authErr.message);
+    }
+  }
+
+  if (!isAuthorized) {
+    return res.status(401).json({
+      error: 'Unauthorized: Active Supabase session or X-Webhook-Secret required.',
+    });
   }
 
   const jobId = (req.query.id as string || '').trim();

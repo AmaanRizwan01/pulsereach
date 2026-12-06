@@ -73,6 +73,8 @@ export const envSchema = z.object({
   TELEGRAM_CHAT_ID: z
     .string({ required_error: 'TELEGRAM_CHAT_ID is required' })
     .min(1, 'TELEGRAM_CHAT_ID cannot be empty'),
+  TELEGRAM_WEBHOOK_SECRET: z.preprocess(emptyToUndefined, z.string().min(8).optional()),
+  DRIVE_PUBLIC_LINKS: z.preprocess(emptyToUndefined, z.string().default('false')),
 
   // Pipeline Webhook Security & GitHub Actions Dispatch
   WEBHOOK_SECRET: z

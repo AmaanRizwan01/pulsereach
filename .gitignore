@@ -35,3 +35,10 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Local Planning & V2 Runtime Artifacts
+plan-doc/
+.pulsereach/
+*.db
+*.db-wal
+*.db-shm

@@ -20,7 +20,7 @@ Please execute the following setup pipeline autonomously:
    - `GMAIL_REFRESH_TOKEN` and `GMAIL_SENDER_EMAIL` (Outreach account)
    - `GOOGLE_SPREADSHEET_ID` (10-column tracking Google Sheet)
    - `GEMINI_API_KEY` (Free Google AI Studio key)
-   - `TELEGRAM_BOT_TOKEN` (From @BotFather) and `TELEGRAM_CHAT_ID` (From @userinfobot)
+   - `TELEGRAM_BOT_TOKEN` (From @BotFather), `TELEGRAM_CHAT_ID` (From @userinfobot), and `TELEGRAM_WEBHOOK_SECRET` (random secret for webhook verification)
    - `WEBHOOK_SECRET` (Random secure 16+ char string)
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase project)
 
@@ -59,11 +59,12 @@ Please execute the following setup pipeline autonomously:
 3. Run `pnpm profile:seed` to upload their profile directly to the Supabase database.
 
 ## Phase 3: Comprehensive Verification
-Run the following test suite commands and verify 100% compliance:
+Run the following verification commands and verify 100% compliance:
 - `pnpm typecheck`
+- `pnpm run build`
 - `pnpm test:candidate`
 - `pnpm test:deliverability`
-- `pnpm test:e2e`
+- `pnpm test:state`
 
 ## Phase 4: Production Deployment Guidance
 1. If deploying to Vercel:

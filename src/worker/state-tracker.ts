@@ -270,10 +270,8 @@ export async function getJobRecord(
   if (state.applications[jobKey]) {
     return state.applications[jobKey];
   }
-  // Fallback: match by prefix (for truncated Telegram callback keys)
-  return Object.values(state.applications).find(
-    (app) => app.jobKey.startsWith(jobKey) || (state.activeJobKey && app.jobKey === state.activeJobKey)
-  );
+  // Fallback: match by prefix only (for truncated Telegram callback keys)
+  return Object.values(state.applications).find((app) => app.jobKey.startsWith(jobKey));
 }
 
 /**
@@ -323,8 +321,8 @@ export async function updateJobStatus(
     updatedAt: now,
   };
 
-  if (status === 'SENT' && !state.applications[jobKey].appliedAt) {
-    state.applications[jobKey].appliedAt = now;
+  if (status === 'SENT' && !state.applications[resolvedKey].appliedAt) {
+    state.applications[resolvedKey].appliedAt = now;
     // Set follow-up scheduled dates (Day 4 and Day 9)
     const appliedDate = new Date(now);
     const day4 = new Date(appliedDate);
@@ -332,8 +330,8 @@ export async function updateJobStatus(
     const day9 = new Date(appliedDate);
     day9.setDate(day9.getDate() + 9);
 
-    state.applications[jobKey].followUpDay4At = day4.toISOString();
-    state.applications[jobKey].followUpDay9At = day9.toISOString();
+    state.applications[resolvedKey].followUpDay4At = day4.toISOString();
+    state.applications[resolvedKey].followUpDay9At = day9.toISOString();
   }
 
   await saveState(state, filePath);

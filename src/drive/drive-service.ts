@@ -151,17 +151,19 @@ export async function uploadPdfToDrive(
   const fileId = fileRes.data.id || '';
   const webViewLink = fileRes.data.webViewLink || `https://drive.google.com/file/d/${fileId}/view`;
 
-  // Make the file viewable with link
-  try {
-    await drive.permissions.create({
-      fileId,
-      requestBody: {
-        role: 'reader',
-        type: 'anyone',
-      },
-    });
-  } catch (err: any) {
-    console.warn(`[DriveService] Non-fatal permission notice: ${err.message}`);
+  // Only make the file publicly viewable when explicitly opted in via DRIVE_PUBLIC_LINKS=true
+  if (process.env.DRIVE_PUBLIC_LINKS === 'true') {
+    try {
+      await drive.permissions.create({
+        fileId,
+        requestBody: {
+          role: 'reader',
+          type: 'anyone',
+        },
+      });
+    } catch (err: any) {
+      console.warn(`[DriveService] Non-fatal permission notice: ${err.message}`);
+    }
   }
 
   return {

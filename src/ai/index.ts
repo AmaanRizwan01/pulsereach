@@ -177,7 +177,7 @@ export async function generateStructuredJson<T>(options: GenerateJsonOptions): P
       try {
         await throttle('gemini');
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
         const generationConfig: Record<string, unknown> = {
           responseMimeType: 'application/json',
@@ -204,7 +204,10 @@ export async function generateStructuredJson<T>(options: GenerateJsonOptions): P
 
         const response = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': env.GEMINI_API_KEY,
+          },
           body: JSON.stringify(payload),
           signal: controller.signal,
         });

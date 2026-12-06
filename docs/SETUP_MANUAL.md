@@ -93,7 +93,7 @@ cp .env.example .env
 3. Put into `.env`:
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
-   AI_MODEL=gemini-2.0-flash
+   AI_MODEL=gemini-3.5-flash
    ```
 
 ---
@@ -107,9 +107,10 @@ cp .env.example .env
    TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
    ```
 4. Find your Telegram User/Chat ID by messaging [@userinfobot](https://t.me/userinfobot) or [@getidsbot](https://t.me/getidsbot).
-5. Put into `.env`:
+5. Set `TELEGRAM_CHAT_ID` and a random `TELEGRAM_WEBHOOK_SECRET` in `.env`:
    ```env
    TELEGRAM_CHAT_ID=your_numeric_chat_id
+   TELEGRAM_WEBHOOK_SECRET=your_random_webhook_secret_here
    ```
 
 ---
@@ -171,13 +172,14 @@ cp .env.example .env
 Test that all credentials and connections work:
 
 ```bash
-# 1. Typecheck
+# 1. Build & Typecheck
 pnpm typecheck
+pnpm run build
 
 # 2. Run test suites
 pnpm test:candidate
 pnpm test:deliverability
-pnpm test:e2e
+pnpm test:state
 
 # 3. Start local Telegram listener
 pnpm bot:listen

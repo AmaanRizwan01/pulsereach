@@ -54,6 +54,7 @@ async function seedProfile() {
   }
 
   const payload = {
+    id: '00000000-0000-0000-0000-000000000001',
     name: profile.name,
     visa_status: profile.visaStatus || '',
     phone: profile.phone || '',
@@ -72,7 +73,7 @@ async function seedProfile() {
     updated_at: new Date().toISOString(),
   };
 
-  const endpoint = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/candidate_profiles`;
+  const endpoint = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/candidate_profiles?on_conflict=id`;
   console.log(`📡 Connecting to Supabase at: ${supabaseUrl}`);
 
   try {
@@ -82,7 +83,7 @@ async function seedProfile() {
         apikey: supabaseKey,
         Authorization: `Bearer ${supabaseKey}`,
         'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
+        Prefer: 'resolution=merge-duplicates,return=minimal',
       },
       body: JSON.stringify(payload),
     });
